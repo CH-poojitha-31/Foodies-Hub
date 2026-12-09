@@ -1,0 +1,446 @@
+.orders-page {
+  min-height: 100vh;
+  padding: 35px 7%;
+  background: #faf8f5;
+  font-family: Arial, sans-serif;
+  color: #292929;
+}
+
+/* HEADER */
+
+.orders-header {
+  background: linear-gradient(115deg, #681919, #a83227, #d36b32);
+  padding: 42px;
+  border-radius: 20px;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.small-heading {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ffd59d;
+  font-weight: bold;
+}
+
+.orders-header h1 {
+  font-size: 38px;
+  margin: 13px 0;
+}
+
+.header-description {
+  color: #f9dcd0;
+  font-size: 15px;
+}
+
+.header-decoration {
+  font-size: 90px;
+}
+
+/* STATISTICS */
+
+.order-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #eee8e2;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  transition: 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
+.purple {
+  background: #eee9ff;
+}
+
+.green {
+  background: #e1f7e9;
+  color: #168a43;
+}
+
+.orange {
+  background: #fff0dc;
+}
+
+.blue {
+  background: #e4edff;
+}
+
+.stat-card h2 {
+  color: #781d1d;
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  font-size: 13px;
+  color: #888;
+}
+
+/* SECTION HEADING */
+
+.order-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.order-section-heading h2 {
+  font-size: 25px;
+  color: #681919;
+  margin-bottom: 8px;
+}
+
+.order-section-heading p {
+  color: #888;
+  font-size: 14px;
+}
+
+.orders-count {
+  background: #fff0e6;
+  color: #a83227;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* ORDER CARDS */
+
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.order-card {
+  display: flex;
+  background: white;
+  border: 1px solid #eee7df;
+  border-radius: 17px;
+  overflow: hidden;
+  padding: 16px;
+  gap: 22px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  transition: 0.3s;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(0,0,0,0.09);
+}
+
+/* FOOD IMAGE */
+
+.food-image {
+  width: 195px;
+  min-width: 195px;
+  height: 175px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #f2e7db;
+}
+
+.food-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.order-card:hover .food-image img {
+  transform: scale(1.08);
+}
+
+/* CARD CONTENT */
+
+.order-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.order-id {
+  color: #bd7546;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.order-card-top h3 {
+  font-size: 20px;
+  color: #292929;
+  margin-bottom: 7px;
+}
+
+.food-description {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* STATUS */
+
+.status-badge {
+  padding: 8px 13px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.delivered {
+  background: #e1f7e9;
+  color: #188444;
+}
+
+.on-the-way {
+  background: #fff1d4;
+  color: #b57b12;
+}
+
+.preparing {
+  background: #e7efff;
+  color: #4165bd;
+}
+
+.cancelled {
+  background: #ffe7e7;
+  color: #d43b3b;
+}
+
+/* ORDER INFORMATION */
+
+.order-information {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 16px 0;
+  margin-top: 10px;
+  border-bottom: 1px solid #f0ece7;
+}
+
+.order-information div {
+  font-size: 12px;
+  color: #777;
+}
+
+.order-information span {
+  margin-right: 6px;
+}
+
+/* BOTTOM */
+
+.order-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  gap: 15px;
+}
+
+.price-details h2 {
+  font-size: 23px;
+  color: #8b1e1e;
+  margin-bottom: 5px;
+}
+
+.price-details p {
+  font-size: 11px;
+  color: #999;
+}
+
+.order-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.order-actions button {
+  padding: 10px 17px;
+  border: none;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.track-button {
+  background: #fff0df;
+  color: #a64d1d;
+}
+
+.track-button:hover {
+  background: #ffe0c1;
+}
+
+.reorder-button {
+  background: #8b1e1e;
+  color: white;
+}
+
+.reorder-button:hover {
+  background: #b73c2e;
+}
+
+/* HELP SECTION */
+
+.order-help {
+  margin-top: 35px;
+  padding: 24px;
+  background: #fff0e6;
+  border: 1px solid #f3dfd0;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.help-icon {
+  font-size: 35px;
+}
+
+.help-content {
+  flex: 1;
+}
+
+.help-content h3 {
+  color: #681919;
+  margin-bottom: 7px;
+}
+
+.help-content p {
+  color: #888;
+  font-size: 13px;
+}
+
+.order-help button {
+  background: #8b1e1e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.order-help button:hover {
+  background: #b73c2e;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .order-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .food-image {
+    width: 160px;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 650px) {
+  .orders-page {
+    padding: 20px 4%;
+  }
+
+  .orders-header {
+    padding: 25px;
+  }
+
+  .orders-header h1 {
+    font-size: 28px;
+  }
+
+  .header-decoration {
+    font-size: 55px;
+  }
+
+  .order-card {
+    flex-direction: column;
+  }
+
+  .food-image {
+    width: 100%;
+    height: 220px;
+  }
+
+  .order-card-top {
+    flex-direction: column;
+  }
+
+  .order-card-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .order-actions {
+    width: 100%;
+  }
+
+  .order-actions button {
+    flex: 1;
+  }
+
+  .order-help {
+    flex-wrap: wrap;
+  }
+
+  .order-help button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .order-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .order-information {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .orders-count {
+    display: none;
+  }
+}
