@@ -1,75 +1,28 @@
 import React, { useState } from "react";
 import "./Cart.css";
+import { useDispatch, useSelector } from "react-redux";
+import { clearCart, decrementCart, incrementCart, removeFromCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
+import QRCode from "react-qr-code";
+
 
 function Cart() {
-  const [cartItems, setCartItems] = useState([
-    {
-      id: 1,
-      name: "Hyderabadi Chicken Biryani",
-      category: "Non-Veg Special",
-      price: 249,
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?w=400"
-    },
-    {
-      id: 2,
-      name: "Cheese Pizza",
-      category: "Italian Special",
-      price: 299,
-      quantity: 2,
-      image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400"
-    },
-    {
-      id: 3,
-      name: "Chocolate Cake",
-      category: "Dessert",
-      price: 179,
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400"
-    }
-  ]);
-
-  const increaseQuantity = (id) => {
-    setCartItems(items =>
-      items.map(item =>
-        item.id === id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      )
-    );
-  };
-
-  const decreaseQuantity = (id) => {
-    setCartItems(items =>
-      items.map(item =>
-        item.id === id && item.quantity > 1
-          ? { ...item, quantity: item.quantity - 1 }
-          : item
-      )
-    );
-  };
-
-  const removeItem = (id) => {
-    setCartItems(items => items.filter(item => item.id !== id));
-  };
-
-  const subtotal = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
-
-  const deliveryFee = cartItems.length > 0 ? 40 : 0;
-  const total = subtotal + deliveryFee;
+    let dispatch = useDispatch();
+  let cartItems = useSelector(globalState => globalState.cart);
+  let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
 
   return (
     <div className="cart-page">
+     <ToastContainer position="top-right" autoClose={3000} />
+     <button
+  onClick={() => {dispatch(clearCart());toast.error(`Clear Cart ...`);
 
-      <div className="cart-header">
-        <h1>🛒 My Shopping Cart</h1>
-        <p>Your favourite food is waiting for you!</p>
-      </div>
+  }}
+>
+  Clear Cart
+</button>
 
-      <div className="cart-container">
+          <div className="cart-container">
 
         {/* CART ITEMS */}
 
@@ -103,33 +56,28 @@ function Cart() {
                   <h4>₹{item.price}</h4>
 
                   <div className="quantity-control">
-                    <button onClick={() => decreaseQuantity(item.id)}>
-                      −
-                    </button>
-
-                    <span>{item.quantity}</span>
-
-                    <button onClick={() => increaseQuantity(item.id)}>
-                      +
-                    </button>
+                    
                   </div>
                 </div>
 
                 <div className="cart-item-actions">
                   <h3>₹{item.price * item.quantity}</h3>
+                  <button onClick={() => {dispatch(removeFromCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
+                Remove
+              </button>
+              <button onClick={() => {dispatch(incrementCart(item));toast.success(`Product ${item.name} Increment to cart successfully!`);}}>  
+                +
+              </button>
+              <button onClick={() => {dispatch(decrementCart(item));toast.error(`Product ${item.name} Decrement to cart successfully!`);}}>  
+                -
+              </button>
 
-                  <button
-                    className="remove-button"
-                    onClick={() => removeItem(item.id)}
-                  >
-                    🗑 Remove
-                  </button>
-                </div>
+              </div>
 
               </div>
             ))
           )}
-
+         
           <a href="/home" className="continue-shopping">
             ← Continue Shopping
           </a>
@@ -140,45 +88,11 @@ function Cart() {
 
         <div className="order-summary">
 
-          <h2>Order Summary</h2>
+          <h2>Order Summary</h2>       
 
-          <div className="summary-row">
-            <span>Subtotal</span>
-            <span>₹{subtotal}</span>
-          </div>
-
-          <div className="summary-row">
-            <span>Delivery Fee</span>
-            <span>₹{deliveryFee}</span>
-          </div>
-
-          <div className="summary-row discount">
-            <span>Discount</span>
-            <span>₹0</span>
-          </div>
-
-          <div className="coupon-box">
-            <input
-              type="text"
-              placeholder="Enter coupon code"
-            />
-            <button onClick={() => alert("Coupon feature coming soon!")}>
-              Apply
-            </button>
-          </div>
-
-          <div className="summary-total">
-            <span>Total Amount</span>
-            <h2>₹{total}</h2>
-          </div>
-
-          <button
-            className="checkout-button"
-            disabled={cartItems.length === 0}
-            onClick={() => alert("Proceeding to checkout!")}
-          >
-            Proceed to Checkout →
-          </button>
+           <h2>The total Amount {totalAmount} </h2>
+      <QRCode value = {`upi://pay?pa=9618006059@ibl&pn=PoojithaStore&am=${totalAmount.toFixed(2)}&cu=INR`} />
+          
 
           <div className="cart-security">
             🔒 Safe & Secure Checkout
