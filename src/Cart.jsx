@@ -4,12 +4,41 @@ import { useDispatch, useSelector } from "react-redux";
 import { clearCart, decrementCart, incrementCart, removeFromCart } from "./CartSlice";
 import { toast, ToastContainer } from "react-toastify";
 import QRCode from "react-qr-code";
+import emailjs from "@emailjs/browser";
+
 
 
 function Cart() {
     let dispatch = useDispatch();
   let cartItems = useSelector(globalState => globalState.cart);
   let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
+
+	  const [customerEmail, setCustomerEmail] = useState("");
+    const templateParams = {
+    order_id: "ORDER123",
+    orders: cartItems.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      shipping: 50,
+      tax: 100,
+      total: totalAmount.toFixed(2),
+    },
+    email: customerEmail,
+  };
+
+ let handleCheckout = () => {
+    emailjs.send(
+        "service_ervcqyh",
+        "template_vs3lzie",
+        templateParams,
+        "kNKU9mqbx5bC7iOxB",
+      )
+      .then(() => {alert("✅ Email sent successfully");})
+     .catch((error) => {alert("❌ Email sending failed:", error);});
+  };
 
   return (
     <div className="cart-page">
@@ -97,17 +126,22 @@ function Cart() {
           <div className="cart-security">
             🔒 Safe & Secure Checkout
           </div>
+          <div>
+        <label> 📧 Enter your Gmail to receive order confirmation </label>
+        <input
+          type="email"
+          value={customerEmail}
+          onChange={(e) => setCustomerEmail(e.target.value)}
+          placeholder="you@example.com"/>
+           <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
+
+      </div>
 
         </div>
 
       </div>
 
-      <div className="cart-benefits">
-        <div>🚚 <span>Fast Delivery</span></div>
-        <div>🥗 <span>Fresh Food</span></div>
-        <div>💳 <span>Secure Payment</span></div>
-        <div>❤️ <span>Made With Love</span></div>
-      </div>
+      
 
     </div>
   );

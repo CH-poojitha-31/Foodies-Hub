@@ -10,10 +10,20 @@ import Cart from "./Cart";
 
 import { useSelector } from "react-redux";
 import "./App.css";
+import Register from "./SignUp";
+import Login from "./SignIn";
 
 function App() {
 
   const cartItems = useSelector(globalState => globalState.cart);
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
+
 
   return (
     <BrowserRouter>
@@ -68,6 +78,20 @@ function App() {
               <span>About Us</span>
             </Link>
 
+            
+
+             {user ? (
+              <>
+                <span>Welcome {user.email.substring(0,user.email.indexOf("@"))}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <Link to="/login" className="nav-link">
+              <span className="nav-icon">👤</span>
+              <span>Login</span>
+            </Link>
+            )}
+
           </div>
 
         </nav>
@@ -84,7 +108,9 @@ function App() {
             <Route path="/deserts" element={<Deserts />} />
             <Route path="/orders" element={<Orders />} />
             <Route path="/cart" element={<Cart />} />
+            <Route path="/register" element={<Register />} />
             <Route path="/aboutus" element={<AboutUs />} />
+             <Route path="/login" element={<Login />} />
 
           </Routes>
 
